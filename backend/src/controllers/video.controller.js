@@ -69,7 +69,7 @@ export const getAllvideos = async (req, res) => {
 
         const videos = await Video.find(searchFilter)
             .select("title description videoUrl thumbnailUrl views createdAt owner") //only select required fields for better performance
-            .populate("owner", "username")
+            .populate("owner", "username avatar") //populate owner with username and avatar
             .sort({ createdAt: -1 })
             .skip(skip)
             .limit(limit)
@@ -136,7 +136,7 @@ export const getsinglevideo = async (req, res) => {
         }
 
         const video = await query
-            .populate("owner", "username")
+            .populate("owner", "username avatar")
             .select("title description videoUrl thumbnailUrl views createdAt owner")
             .lean();
 
@@ -268,7 +268,7 @@ export const getchannelvideos = async(req,res)=>{
 
         const videos = await Video.find({owner:userId})
         .select("title description thumbnailUrl views likes createdAt")
-        .populate("owner","username")
+        .populate("owner","username avatar")
         .sort({createdAt:-1})
         .lean();  //lean for better performance since we are only reading data and not using mongoose document methods
 
@@ -310,7 +310,7 @@ export const getsubscribedvideos = async(req,res)=>{
         //fetch paginated videos
         const videos = await Video.find(searchFilter)
         .select("title description thumbnailUrl views createdAt owner") //only select required fields for better performance
-        .populate("owner","username")
+        .populate("owner","username avatar")
         .sort({createdAt:-1})
         .skip(skip)
         .limit(limit)

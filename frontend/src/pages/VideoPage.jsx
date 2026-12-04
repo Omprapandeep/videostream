@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import api from "../services/api";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
+import Avatar from "../components/Avatar.jsx";
 
 const timeAgo = (date) => {
   const seconds = Math.floor((new Date() - new Date(date)) / 1000);
@@ -135,15 +136,19 @@ const VideoPage = () => {
       className="flex flex-wrap items-center justify-between gap-3 p-3 sm:p-4 rounded-2xl"
       style={{ background: "rgba(255,255,255,0.03)", border: "0.5px solid rgba(255,255,255,0.07)" }}
     >
-      <div className="flex items-center gap-3">
-        <div
-          className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white text-base cursor-pointer shrink-0"
-          style={{ background: "linear-gradient(135deg, #7c3aed, #22c55e)" }}
-          onClick={() => navigate(`/channel/${video.owner._id}`)}
-        >
-          {video.owner?.username?.charAt(0).toUpperCase()}
-        </div>
-        <div>
+    <div className="flex items-center gap-3">
+      {/* ✦ CHANGED: was a gradient <div> showing the first letter */}
+      <div
+        className="cursor-pointer shrink-0"
+        onClick={() => navigate(`/channel/${video.owner._id}`)}
+      >
+        <Avatar
+          src={video.owner?.avatar?.url}
+          name={video.owner?.username}
+          size={40}
+        />
+      </div>
+      <div>
           <p
             className="text-white font-semibold text-sm cursor-pointer hover:text-purple-400 transition-colors"
             onClick={() => navigate(`/channel/${video.owner._id}`)}

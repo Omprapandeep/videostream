@@ -3,6 +3,7 @@ import api from "../services/api";
 import { FaTrash, FaEdit, FaEye, FaVideo } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import Avatar from "../components/Avatar"; // ✦ NEW
 
 const Mychannel = () => {
   const { user, loading: authLoading } = useAuth();
@@ -101,15 +102,24 @@ const Mychannel = () => {
         <div className="flex items-center gap-4">
 
           {/* Avatar */}
-          <div
+          {/* <div
             className="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold text-white shrink-0"
             style={{ background: "linear-gradient(135deg, #7c3aed, #22c55e)", boxShadow: "0 0 24px rgba(124,58,237,0.35)" }}
           >
             {user?.username?.charAt(0).toUpperCase()}
-          </div>
+          </div> */}
+          {/* ✦ CHANGED: replace the gradient-initial <div> with: */}
+          <Avatar
+            src={user?.avatar?.url}
+            name={user?.username}
+            size={64}
+            style={{ boxShadow: "0 0 24px rgba(124,58,237,0.35)" }}
+          />
 
           <div>
             <h1 className="text-white text-xl font-semibold">{user?.username}</h1>
+            {/* ✦ NEW */}
+            {user?.handle && <p className="text-purple-300/70 text-sm">@{user.handle}</p>}
             <p className="text-white/40 text-sm mt-0.5">{subscribers} subscribers • {videos.length} videos uploaded</p>
           </div>
         </div>
@@ -419,7 +429,7 @@ const Mychannel = () => {
                   boxShadow: "0 2px 16px rgba(248,113,113,0.28)",
                 }}
               >
-                {deletingid === confirmdelete._id? "Deleting..." : "Yes, Delete"}
+                {deletingid === confirmdelete._id ? "Deleting..." : "Yes, Delete"}
               </button>
             </div>
 

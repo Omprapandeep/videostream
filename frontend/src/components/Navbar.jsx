@@ -7,7 +7,7 @@ import { HiOutlineSearch } from "react-icons/hi";
 import api from '../services/api';
 import logo from "../assets/appreal.png";
 import { useAuth } from '../context/AuthContext';
-
+import Avatar from './Avatar.jsx';
 const Navbar = ({ toggle, mobileToggle }) => {
   const navigate = useNavigate();
   const { user, loading: authLoading, logout: handleLogout } = useAuth();
@@ -228,13 +228,8 @@ const Navbar = ({ toggle, mobileToggle }) => {
                  onMouseEnter={e => e.currentTarget.style.background = "rgba(124,58,237,0.22)"}
                   onMouseLeave={e => e.currentTarget.style.background = "rgba(124,58,237,0.12)"}
               >
-                <div
-                  className="w-6.5 h-6.5 rounded-full flex items-center justify-center
-                    text-[11px] font-bold text-white shrink-0"
-                  style={{ background: "linear-gradient(135deg, #7c3aed, #22c55e)" }}
-                >
-                  {user.username?.[0]?.toUpperCase()}
-                </div>
+ {/* ✦ CHANGED: was a <div> with the gradient and user.username?.[0] */}
+                <Avatar src={user.avatar?.url} name={user.username} size={26} />
                 <span className="hidden md:block text-[13px] font-medium text-purple-300">
                   {user.username}
                 </span>

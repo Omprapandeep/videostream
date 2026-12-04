@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-
+import Avatar from './Avatar.jsx';
 const VideoCard = ({ video }) => {
     return (
         <Link to={`/video/${video._id}`} className="block no-underline group">
@@ -61,15 +61,13 @@ const VideoCard = ({ video }) => {
                     <div className="flex gap-2.5">
 
                         {/* Avatar */}
-                        <div
-                            className="w-8 h-8 rounded-full flex items-center justify-center
-                                text-[12px] font-bold text-white shrink-0 mt-0.5"
-                            style={{
-                                background: "linear-gradient(135deg, #7c3aed, #22c55e)",
-                            }}
-                        >
-                            {video.owner?.username?.charAt(0).toUpperCase()}
-                        </div>
+                        {/* ✦ CHANGED: was a <div> with the gradient and video.owner?.username?.charAt(0) */}
+                        <Avatar
+                            src={video.owner?.avatar?.url}
+                            name={video.owner?.username}
+                            size={32}
+                            className="mt-0.5"
+                        />
 
                         {/* Title + meta */}
                         <div className="flex flex-1 justify-between items-start gap-2 min-w-0">
